@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budget Calculator</title>
+<link rel="stylesheet" href="budget.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="budget.js"></script>
+</head>
+ 
+<body>
+<div class="container">
+<h2>Budget Calculator</h2>
+<label>Total Amount:</label>
+<input type="number" id="amount" placeholder="Enter total amount"><br><br>
+
+
+<label>Room Rent (%):</label>
+<input type="number" id="rent" placeholder="Enter %"><br><br>
+
+
+<label>Accessories (%):</label>
+<input type="number" id="accessories" placeholder="Enter %"><br><br>
+
+
+<label>Emergency (%):</label>
+<input type="number" id="emergency" placeholder="Enter %"><br><br>
+
+
+<label>Savings (%):</label>
+<input type="number" id="saving" placeholder="Enter %"><br><br>
+
+
+<button id="calcBtn">Evaluate My Money</button>
+
+
+<h3>Result</h3>
+<p>Room Rent: <span id="rentVal"></span></p>
+<p>Accessories: <span id="accVal"></span></p>
+<p>Emergency: <span id="emerVal"></span></p>
+<p>Savings: <span id="savVal"></span></p>
+</div>
+</body>
+</html> body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+ 
+margin: 0;
+padding: 0;
+}
+
+
+.container { width: 450px;
+margin: 60px auto; background: #ffffff; padding: 30px; border-radius: 15px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.2); text-align: center;
+}
+
+
+h2 {
+margin-bottom: 20px; color: #333;
+font-size: 26px; font-weight: bold;
+}
+
+
+label {
+display: block; margin-top: 15px;
+font-weight: bold; color: #555;
+}
+
+
+input { width: 90%;
+padding: 10px;
+ 
+margin-top: 8px; border: 1px solid #ccc; border-radius: 8px; outline: none;
+transition: 0.3s;
+}
+
+
+input:focus {
+border-color: #0077cc;
+box-shadow: 0 0 5px #0077cc;
+}
+
+
+button {
+margin-top: 20px; padding: 12px 20px; border: none;
+background: linear-gradient(90deg, #0077cc, #005fa3); color: white;
+border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s;
+}
+
+
+button:hover {
+background: linear-gradient(90deg, #005fa3, #003f73);
+}
+
+
+h3 {
+margin-top: 25px;
+ 
+color: #444;
+}
+
+
+p {
+background: #f4f6f9; padding: 10px; border-radius: 8px; margin: 8px 0;
+font-weight: bold; color: #333;
+}
+$(document).ready(function () {
+$("#calcBtn").click(function () {
+let amount = parseFloat($("#amount").val()); let rent = parseFloat($("#rent").val());
+let accessories = parseFloat($("#accessories").val()); let emergency = parseFloat($("#emergency").val()); let saving = parseFloat($("#saving").val());
+
+if (isNaN(amount) || isNaN(rent) || isNaN(accessories) || isNaN(emergency) || isNaN(saving)) { alert("Please enter all values correctly!");
+return;
+}
+
+
+let totalPercent = rent + accessories + emergency + saving;
+
+
+if (totalPercent !== 100) {
+alert("The total percentage must be exactly 100!"); return;
+}
+ 
+$("#rentVal").html("₹ " + ((amount * rent) / 100).toFixed(2));
+$("#accVal").html("₹ " + ((amount * accessories) / 100).toFixed(2));
+$("#emerVal").html("₹ " + ((amount * emergency) / 100).toFixed(2));
+$("#savVal").html("₹ " + ((amount * saving) / 100).toFixed(2));
+});
+});
